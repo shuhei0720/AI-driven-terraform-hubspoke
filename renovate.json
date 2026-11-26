@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "automerge": false,
+  "customManagers": [{
+    "customType": "regex",
+    "managerFilePatterns": ["/^infra\\/platform\\/providers\\.tf$/"],
+    "matchStrings": ["path\\s*=\\s*\"platform/alz\"\\s*,?\\s*ref\\s*=\\s*\"(?<currentValue>[^\"\\r\\n]+)\""],
+    "datasourceTemplate": "github-tags",
+    "depNameTemplate": "Azure/Azure-Landing-Zones-Library",
+    "extractVersionTemplate": "^platform/alz/(?<version>\\d+\\.\\d+\\.\\d+)$"
+  }]
+}
